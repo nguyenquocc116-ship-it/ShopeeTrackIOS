@@ -1,0 +1,77 @@
+name: Build Universal iPhone & iPad IPA
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Compile ShopeeTrack Universal IPA (macOS Xcode)
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Normalize nested folder if uploaded via browser
+        run: |
+          if [ ! -d "ios" ] && [ -d "ShopeeTrackIOS/ios" ]; then
+            cp -R ShopeeTrackIOS/* .
+          fi
+
+      - name: Select Xcode 15.4
+        run: |
+          if [ -d "/Applications/Xcode_15.4.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer
+          fi
+          xcodebuild -version
+
+      - name: Install XcodeGen & ldid (for TrollStore / Sideloadly / AltStore)
+        run: |
+          brew install xcodegen ldid
+
+      - name: Sync Build Number & Generate App Icons
+        run: |
+          python3 -c "
+          import json, os, subprocess
+          with open('version.json', 'r', encoding='utf-8') as f:
+              v = json.load(f)
+          run_num = int(os.environ.get('GITHUB_RUN_NUMBER', '1'))
+          target_build = max(int(v.get('build', 1)), run_num)
+          commit_msg = os.popen('git log -1 --pretty=%s').read().strip() or v.get('notes', '')
+          subprocess.run(['python3', 'scripts/bump_version.py', '--build', str(target_build), '--notes', commit_msg], check=True)
+          "
+          python3 scripts/generate_icons.py
+
+      - name: Build Unsigned & TrollStore IPAs + Update Manifest
+        run: |
+          chmod +x scripts/build_ipa_macos.sh
+          ./scripts/build_ipa_macos.sh
+          cp version.json dist/update-manifest.json
+
+      - name: Upload IPA Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShopeeTrack-iOS-iPadOS-IPA
+          path: |
+            dist/ShopeeTrack-Universal-Unsigned.ipa
+            dist/ShopeeTrack-Universal-TrollStore.ipa
+            dist/update-manifest.json
+          if-no-files-found: error
+
+      - name: Publish / Update GitHub Release (Auto-OTA for iPhone & iPad)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest-ipa' }}
+          name: "ShopeeTrack Universal iPhone/iPad IPA"
+          body: "Tự động đóng gói từ commit ${{ github.sha }}. Mở app ShopeeTrack trên iPhone/iPad để tự động nhận bản cập nhật mới."
+          files: |
+            dist/ShopeeTrack-Universal-Unsigned.ipa
+            dist/ShopeeTrack-Universal-TrollStore.ipa
+            dist/update-manifest.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
