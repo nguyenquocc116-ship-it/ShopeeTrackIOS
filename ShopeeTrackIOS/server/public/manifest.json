@@ -1,0 +1,20 @@
+{
+  "name": "ShopeeTrack - Quản lý lộ trình đơn Shopee",
+  "short_name": "ShopeeTrack",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2F2F7",
+  "theme_color": "#EE4D2D",
+  "icons": [
+    {
+      "src": "/icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

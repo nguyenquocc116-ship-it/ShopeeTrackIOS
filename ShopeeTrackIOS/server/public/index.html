@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ShopeeTrack" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>ShopeeTrack — Lộ Trình Đơn Shopee Đa ĐVVC</title>
+  <style>
+    :root {
+      --accent: #EE4D2D;
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --text: #1C1C1E;
+      --sub: #6C6C70;
+      --border: #E5E5EA;
+      --green: #16A34A;
+      --blue: #2563EB;
+      --orange: #EA580C;
+      --red: #DC2626;
+      --indigo: #4F46E5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1C1C1E;
+        --text: #F2F2F7;
+        --sub: #98989D;
+        --border: #2C2C2E;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .btn-link {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--border);
+      color: var(--text);
+    }
+    button.primary, .btn-link.primary { background: var(--accent); color: #fff; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100vh - 58px);
+    }
+    @media (min-width: 820px) {
+      /* iPad Split-View Layout */
+      .layout { grid-template-columns: 390px 1fr; }
+      .left-pane { border-right: 1px solid var(--border); height: calc(100vh - 58px); overflow-y: auto; }
+      .right-pane { height: calc(100vh - 58px); overflow-y: auto; }
+    }
+    .toolbar { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .chip {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .order-list { padding: 0 14px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .order-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .order-card.selected { border-color: var(--accent); }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 14px; }
+    .stage-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .order-title { font-weight: 600; font-size: 14px; margin: 7px 0 4px; }
+    .order-sub { font-size: 12px; color: var(--sub); line-height: 1.4; }
+    .detail-wrap { padding: 18px; max-width: 820px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .timeline { margin-top: 14px; }
+    .tl-item { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-axis { display: flex; flex-direction: column; align-items: center; width: 18px; }
+    .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sub); margin-top: 4px; flex-shrink: 0; }
+    .tl-item.latest .tl-dot { width: 15px; height: 15px; background: var(--accent); box-shadow: 0 0 0 4px rgba(238,77,45,0.22); }
+    .tl-line { width: 2px; flex: 1; background: var(--border); margin-top: 4px; }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-body { flex: 1; }
+    .tl-title { font-weight: 700; font-size: 14px; }
+    .tl-time { font-size: 11px; color: var(--sub); font-family: ui-monospace, monospace; }
+    .tl-detail { font-size: 13px; color: var(--text); margin-top: 3px; line-height: 1.4; }
+    .tl-loc { font-size: 12px; color: var(--sub); margin-top: 3px; }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--text);
+      width: min(500px, 94vw);
+      padding: 18px;
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.45); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--sub); }
+    .field input, .field select, .field textarea {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--sub); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/icons/icon-180.png" alt="ShopeeTrack" />
+      <span>ShopeeTrack</span>
+    </div>
+    <div class="actions">
+      <a class="btn-link" href="/api/install.mobileconfig" title="Cài icon app toàn màn hình lên iPhone/iPad">📲 Cài lên iOS</a>
+      <button onclick="refreshAll()" id="btnRefreshAll">🔄 Làm mới</button>
+      <button onclick="openSettings()">⚙️ API</button>
+      <button class="primary" onclick="openAddModal()">＋ Thêm mã</button>
+    </div>
+  </header>
+  <div id="otaBanner" style="display:none;background:#EE4D2D;color:#fff;padding:10px 16px;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600">
+    <span id="otaBannerText">Có bản cập nhật mới</span>
+    <button onclick="location.reload()" style="background:#fff;color:#EE4D2D;padding:5px 12px;border-radius:999px">Cập nhật ngay</button>
+  </div>
+
+  <div class="layout">
+    <div class="left-pane">
+      <div class="toolbar">
+        <input class="search-input" id="searchInput" placeholder="Tìm mã vận đơn, sản phẩm, shop, ĐVVC..." oninput="renderList()" />
+        <div class="chips" id="stageChips"></div>
+      </div>
+      <div class="order-list" id="orderList"></div>
+    </div>
+
+    <div class="right-pane" id="detailPane"></div>
+  </div>
+
+  <!-- Modal Thêm Đơn / Nhập Hàng Loạt -->
+  <dialog id="addModal">
+    <h3 style="margin-top:0">Thêm đơn Shopee / Mã vận đơn</h3>
+    <div class="field">
+      <label>Chế độ nhập</label>
+      <select id="addMode" onchange="toggleBulkMode()">
+        <option value="single">Thêm từng đơn chi tiết</option>
+        <option value="bulk">Nhập hàng loạt nhiều mã (mỗi dòng 1 mã)</option>
+      </select>
+    </div>
+    <div id="singleFields">
+      <div class="field">
+        <label>Mã vận đơn (SPXVN..., GY8..., 8419..., SPEVN...)</label>
+        <input id="inCode" placeholder="VD: SPXVN068294105231" style="font-family:monospace;text-transform:uppercase" />
+      </div>
+      <div class="field">
+        <label>Đơn vị vận chuyển</label>
+        <select id="inCarrier"></select>
+      </div>
+      <div class="field">
+        <label>Tên sản phẩm / Ghi chú</label>
+        <input id="inTitle" placeholder="VD: Tai nghe Bluetooth Shopee Mall" />
+      </div>
+      <div class="field">
+        <label>Tên Shop & 4 số cuối SĐT nhận hàng (cho J&T/GHTK)</label>
+        <div style="display:grid;grid-template-columns:1fr 120px;gap:8px">
+          <input id="inShop" placeholder="Tên Shop" />
+          <input id="inPhone" placeholder="4 số SĐT" maxlength="4" />
+        </div>
+      </div>
+    </div>
+    <div id="bulkFields" style="display:none">
+      <div class="field">
+        <label>Dán danh sách mã vận đơn (mỗi dòng 1 mã)</label>
+        <textarea id="inBulk" rows="6" placeholder="SPXVN068294105231&#10;GY8M4K2P&#10;841905827364" style="font-family:monospace"></textarea>
+      </div>
+    </div>
+    <div class="row-between" style="margin-top:14px;justify-content:flex-end">
+      <button onclick="document.getElementById('addModal').close()">Hủy</button>
+      <button class="primary" onclick="submitOrder()" id="btnSubmitOrder">Tra lộ trình</button>
+    </div>
+  </dialog>
+
+  <!-- Modal Cấu Hình API Đa Hãng -->
+  <dialog id="settingsModal">
+    <h3 style="margin-top:0">Cấu hình API Đa ĐVVC</h3>
+    <p style="font-size:12px;color:var(--sub);margin-top:0">
+      SPX Express &amp; Ninja Van tự động tra trực tiếp không cần khóa. Điền thêm TrackingMore hoặc 17TRACK để mở tự động JSON cho GHN, GHTK, J&amp;T, ViettelPost, VNPost, BEST.
+    </p>
+    <div class="field">
+      <label>TrackingMore v4 API Key (1 key mở cả 11 ĐVVC)</label>
+      <input id="cfgTrackingMore" type="password" placeholder="Nhập Tracking-Api-Key..." />
+    </div>
+    <div class="field">
+      <label>17TRACK v2.2 Token</label>
+      <input id="cfgTrack17" type="password" placeholder="Nhập 17token..." />
+    </div>
+    <div class="field">
+      <label>GHN OpenAPI Token (Tùy chọn)</label>
+      <input id="cfgGhn" type="password" placeholder="GHN Token..." />
+    </div>
+    <div class="field">
+      <label>GHTK OpenAPI Token (Tùy chọn)</label>
+      <input id="cfgGhtk" type="password" placeholder="GHTK Token..." />
+    </div>
+    <div class="row-between" style="margin-top:14px">
+      <button onclick="seedDemoOrders()">✨ Nạp 3 đơn mẫu</button>
+      <div style="display:flex;gap:8px">
+        <button onclick="document.getElementById('settingsModal').close()">Đóng</button>
+        <button class="primary" onclick="saveSettings()">Lưu API</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const STAGES = {
+      all: { title: 'Tất cả', color: '#EE4D2D' },
+      pending: { title: 'Chờ lấy', color: '#6B7280' },
+      picked_up: { title: 'Đã lấy', color: '#4F46E5' },
+      in_transit: { title: 'Trung chuyển', color: '#2563EB' },
+      out_for_delivery: { title: 'Đang giao', color: '#EA580C' },
+      delivered: { title: 'Đã giao', color: '#16A34A' },
+      exception: { title: 'Hoàn/Sự cố', color: '#DC2626' }
+    };
+
+    let carriersMap = {};
+    let orders = [];
+    let selectedId = null;
+    let activeStage = 'all';
+
+    async function boot() {
+      const cRes = await fetch('/api/carriers').then(r => r.json());
+      const sel = document.getElementById('inCarrier');
+      sel.innerHTML = '<option value="unknown">Tự động nhận diện ĐVVC</option>';
+      for (const c of cRes.carriers || []) {
+        carriersMap[c.code] = c;
+        if (c.code !== 'unknown') {
+          sel.innerHTML += `<option value="${c.code}">${c.name}</option>`;
+        }
+      }
+      await loadOrders();
+    }
+
+    async function loadOrders() {
+      const res = await fetch('/api/orders').then(r => r.json());
+      orders = res.orders || [];
+      if (!selectedId && orders.length) selectedId = orders[0].id;
+      renderChips();
+      renderList();
+      renderDetail();
+    }
+
+    function renderChips() {
+      const el = document.getElementById('stageChips');
+      el.innerHTML = Object.entries(STAGES).map(([k, v]) => {
+        const cnt = k === 'all' ? orders.length : orders.filter(o => o.stage === k).length;
+        return `<div class="chip ${activeStage === k ? 'active' : ''}" onclick="setStage('${k}')">${v.title} (${cnt})</div>`;
+      }).join('');
+    }
+
+    function setStage(s) {
+      activeStage = s;
+      renderChips();
+      renderList();
+    }
+
+    function fmtTime(sec) {
+      if (!sec) return '';
+      const d = new Date(sec * 1000);
+      return d.toLocaleString('vi-VN', { hour12: false });
+    }
+
+    function renderList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = orders.filter(o => {
+        if (activeStage !== 'all' && o.stage !== activeStage) return false;
+        if (q) {
+          const hay = `${o.trackingCode} ${o.title} ${o.shopName} ${o.carrier} ${o.latestSummary}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('orderList');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:38px;margin-bottom:8px">📦</div>
+            <div style="font-weight:700;color:var(--text)">Chưa có đơn hàng nào</div>
+            <p style="font-size:13px">Thêm mã vận đơn Shopee (SPX, GHN, GHTK, J&T, ViettelPost, VNPost, NinjaVan...) hoặc nạp đơn mẫu để xem giao diện lộ trình.</p>
+            <button onclick="seedDemoOrders()">✨ Nạp 3 đơn mẫu minh họa</button>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => {
+        const c = carriersMap[o.carrier] || { badge: 'AUTO', color: '#6B7280' };
+        const st = STAGES[o.stage] || STAGES.pending;
+        return `
+          <div class="order-card ${o.id === selectedId ? 'selected' : ''}" onclick="selectOrder('${o.id}')">
+            <div class="row-between">
+              <div style="display:flex;align-items:center;gap:7px">
+                <span class="badge" style="background:${c.color}">${c.badge}</span>
+                <span class="mono">${o.trackingCode}</span>
+              </div>
+              <span class="stage-pill" style="background:${st.color}22;color:${st.color}">${st.title}</span>
+            </div>
+            <div class="order-title">${escapeHtml(o.title)}${o.shopName ? ` <span style="font-weight:400;color:var(--sub)">• ${escapeHtml(o.shopName)}</span>` : ''}</div>
+            <div class="order-sub">${escapeHtml(o.latestSummary || '')}</div>
+            <div class="row-between" style="margin-top:7px;font-size:11px;color:var(--sub)">
+              <span>📍 ${(o.checkpoints || []).length} mốc trạm</span>
+              <span>${fmtTime(o.checkpoints?.[0]?.timestamp || o.lastSyncedAt)}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function selectOrder(id) {
+      selectedId = id;
+      renderList();
+      renderDetail();
+      if (window.innerWidth < 820) {
+        document.getElementById('detailPane').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderDetail() {
+      const pane = document.getElementById('detailPane');
+      const o = orders.find(x => x.id === selectedId);
+      if (!o) {
+        pane.innerHTML = `<div class="empty-state"><p>Chọn một đơn hàng bên trái để xem toàn bộ lộ trình chi tiết từng trạm / bưu cục.</p></div>`;
+        return;
+      }
+      const c = carriersMap[o.carrier] || { name: o.carrier, badge: 'AUTO', color: '#6B7280' };
+      const st = STAGES[o.stage] || STAGES.pending;
+      const cps = o.checkpoints || [];
+
+      pane.innerHTML = `
+        <div class="detail-wrap">
+          <div class="card">
+            <div class="row-between">
+              <span class="badge" style="background:${c.color};padding:5px 10px;border-radius:999px">${c.name}</span>
+              <span class="stage-pill" style="background:${st.color}22;color:${st.color}">${st.title}</span>
+            </div>
+            <h2 style="margin:10px 0 4px;font-size:20px">${escapeHtml(o.title)}</h2>
+            ${o.shopName ? `<div style="font-size:13px;color:var(--sub);margin-bottom:10px">🏪 ${escapeHtml(o.shopName)}</div>` : ''}
+            <div style="font-size:13px;display:grid;gap:4px;margin-top:8px;padding-top:10px;border-top:1px solid var(--border)">
+              <div>Mã vận đơn: <span class="mono">${o.trackingCode}</span></div>
+              <div>Nguồn đồng bộ: <strong>${escapeHtml(o.dataSourceLabel || 'Direct')}</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <button onclick="navigator.clipboard.writeText('${o.trackingCode}')">📋 Chép mã</button>
+              <button onclick="resyncSingle('${o.trackingCode}','${o.carrier}')">🔄 Đồng bộ lại</button>
+              ${o.portalUrl ? `<a class="btn-link primary" href="${o.portalUrl}" target="_blank" rel="noopener">🌐 Mở cổng ${c.badge} trực tiếp</a>` : ''}
+              <button style="color:var(--red)" onclick="removeOrder('${o.id}')">🗑 Xóa</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px;font-size:16px">Toàn bộ lộ trình đơn hàng (${cps.length} mốc)</h3>
+            ${cps.length === 0 ? `
+              <p style="font-size:13px;color:var(--sub);line-height:1.5">${escapeHtml(o.latestSummary || '')}</p>
+            ` : `
+              <div class="timeline">
+                ${cps.map((cp, idx) => `
+                  <div class="tl-item ${idx === 0 ? 'latest' : ''}">
+                    <div class="tl-axis">
+                      <div class="tl-dot"></div>
+                      <div class="tl-line"></div>
+                    </div>
+                    <div class="tl-body">
+                      <div class="row-between">
+                        <span class="tl-title">${escapeHtml(cp.title)}</span>
+                        <span class="tl-time">${fmtTime(cp.timestamp)}</span>
+                      </div>
+                      ${cp.detail && cp.detail !== cp.title ? `<div class="tl-detail">${escapeHtml(cp.detail)}</div>` : ''}
+                      ${cp.location ? `<div class="tl-loc">📍 ${escapeHtml(cp.location)}</div>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function openAddModal() {
+      document.getElementById('inCode').value = '';
+      document.getElementById('inTitle').value = '';
+      document.getElementById('addModal').showModal();
+    }
+
+    function toggleBulkMode() {
+      const mode = document.getElementById('addMode').value;
+      document.getElementById('singleFields').style.display = mode === 'single' ? 'block' : 'none';
+      document.getElementById('bulkFields').style.display = mode === 'bulk' ? 'block' : 'none';
+    }
+
+    async function submitOrder() {
+      const btn = document.getElementById('btnSubmitOrder');
+      btn.disabled = true;
+      btn.textContent = 'Đang tra...';
+      try {
+        const mode = document.getElementById('addMode').value;
+        if (mode === 'bulk') {
+          const codes = document.getElementById('inBulk').value.split(/[\n,;\s]+/).map(s => s.trim()).filter(s => s.length >= 5);
+          for (const code of codes) {
+            await fetch('/api/orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ trackingCode: code })
+            });
+          }
+        } else {
+          const res = await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              trackingCode: document.getElementById('inCode').value,
+              carrier: document.getElementById('inCarrier').value,
+              title: document.getElementById('inTitle').value,
+              shopName: document.getElementById('inShop').value,
+              receiverPhoneLast4: document.getElementById('inPhone').value
+            })
+          }).then(r => r.json());
+          if (res.order) selectedId = res.order.id;
+        }
+        document.getElementById('addModal').close();
+        await loadOrders();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tra lộ trình';
+      }
+    }
+
+    async function resyncSingle(code, carrier) {
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trackingCode: code, carrier })
+      });
+      await loadOrders();
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById('btnRefreshAll');
+      btn.textContent = '⏳...';
+      await fetch('/api/orders/refresh-all', { method: 'POST' });
+      await loadOrders();
+      btn.textContent = '🔄 Làm mới';
+    }
+
+    async function removeOrder(id) {
+      await fetch('/api/orders/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (selectedId === id) selectedId = null;
+      await loadOrders();
+    }
+
+    function openSettings() {
+      document.getElementById('settingsModal').showModal();
+    }
+
+    async function saveSettings() {
+      const payload = {};
+      const tm = document.getElementById('cfgTrackingMore').value.trim();
+      const t17 = document.getElementById('cfgTrack17').value.trim();
+      const ghn = document.getElementById('cfgGhn').value.trim();
+      const ghtk = document.getElementById('cfgGhtk').value.trim();
+      if (tm) payload.trackingMoreKey = tm;
+      if (t17) payload.track17Key = t17;
+      if (ghn) payload.ghnToken = ghn;
+      if (ghtk) payload.ghtkToken = ghtk;
+      await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('settingsModal').close();
+    }
+
+    function seedDemoOrders() {
+      const now = Math.floor(Date.now() / 1000);
+      orders = [
+        {
+          id: 'demo-spx-1',
+          trackingCode: 'SPXVN068294105231',
+          carrier: 'spx',
+          title: 'Tai nghe Bluetooth ANC Shopee Mall',
+          shopName: 'SoundCore Official Store',
+          stage: 'out_for_delivery',
+          latestSummary: 'Bưu tá đang giao hàng đến địa chỉ của bạn',
+          dataSourceLabel: 'Mẫu minh họa (SPX)',
+          portalUrl: 'https://spx.vn/m/tracking-detail/SPXVN068294105231',
+          lastSyncedAt: now,
+          checkpoints: [
+            { timestamp: now - 1800, title: 'Đang giao hàng', detail: 'Bưu tá Nguyễn Văn Minh đang trên đường giao kiện hàng', location: 'Cầu Giấy LM Hub, Hà Nội' },
+            { timestamp: now - 14400, title: 'Đã đến bưu cục phát', detail: 'Đơn hàng đã nhập kho phát Cầu Giấy LM Hub', location: 'Cầu Giấy LM Hub, Hà Nội' },
+            { timestamp: now - 43200, title: 'Rời kho phân loại', detail: 'Kiện hàng đã rời kho phân loại Bắc Ninh SOC', location: 'Bắc Ninh SOC' },
+            { timestamp: now - 79200, title: 'Đã đến kho phân loại', detail: 'Luân chuyển Củ Chi SOC → Bắc Ninh SOC', location: 'Củ Chi SOC, TP.HCM' },
+            { timestamp: now - 100800, title: 'Đã lấy hàng thành công', detail: 'Tài xế SPX Express đã nhận kiện hàng từ người bán', location: 'Quận 7, TP.HCM' }
+          ]
+        },
+        {
+          id: 'demo-ghn-2',
+          trackingCode: 'GY8M4K2P',
+          carrier: 'ghn',
+          title: 'Bàn phím cơ Hotswap 75%',
+          shopName: 'GearVN Official',
+          stage: 'in_transit',
+          latestSummary: 'Đang luân chuyển từ Kho Trung Chuyển Đà Nẵng → Hà Nội',
+          dataSourceLabel: 'Mẫu minh họa (GHN)',
+          portalUrl: 'https://donhang.ghn.vn/?order_code=GY8M4K2P',
+          lastSyncedAt: now,
+          checkpoints: [
+            { timestamp: now - 7200, title: 'Đang trung chuyển', detail: 'Chuyến xe đường trục Bắc - Nam', location: 'Kho Trung Chuyển Đà Nẵng' },
+            { timestamp: now - 54000, title: 'Nhập kho phân loại', detail: 'Đã quét mã tại Kho Phân Loại Quận 12', location: 'Quận 12, TP.HCM' },
+            { timestamp: now - 82000, title: 'GHN đã lấy hàng', detail: 'Lấy hàng thành công tại shop', location: 'Tân Bình, TP.HCM' }
+          ]
+        },
+        {
+          id: 'demo-jnt-3',
+          trackingCode: '841905827364',
+          carrier: 'jnt',
+          title: 'Áo khoác gió chống nước 2 lớp',
+          shopName: 'Coolmate Shopee Mall',
+          stage: 'delivered',
+          latestSummary: 'Giao hàng thành công — Người nhận: Chính chủ',
+          dataSourceLabel: 'Mẫu minh họa (J&T)',
+          portalUrl: 'https://jtexpress.vn/vi/tracking?type=track&billcode=841905827364',
+          lastSyncedAt: now,
+          checkpoints: [
+            { timestamp: now - 86400, title: 'Giao hàng thành công', detail: 'Đã giao thành công cho người nhận', location: 'Bưu cục Đống Đa, Hà Nội' },
+            { timestamp: now - 97200, title: 'Đang giao hàng', detail: 'Bưu tá J&T đang phát kiện hàng', location: 'Bưu cục Đống Đa, Hà Nội' }
+          ]
+        }
+      ];
+      selectedId = orders[0].id;
+      document.getElementById('settingsModal').close();
+      renderChips();
+      renderList();
+      renderDetail();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    let activeVersionToken = null;
+    async function checkWebUpdate() {
+      try {
+        const res = await fetch('/api/app-update.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const v = await res.json();
+        const token = `${v.version}-${v.build}-${v.updatedAt}`;
+        if (!activeVersionToken) {
+          activeVersionToken = token;
+        } else if (activeVersionToken !== token) {
+          const banner = document.getElementById('otaBanner');
+          document.getElementById('otaBannerText').textContent = `Đã có code mới v${v.version} (Build ${v.build}): ${v.notes || 'Bấm để tải lại'}`;
+          banner.style.display = 'flex';
+        }
+      } catch (_) {}
+    }
+
+    boot();
+    checkWebUpdate();
+    setInterval(checkWebUpdate, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkWebUpdate();
+    });
+  </script>
+</body>
+</html>

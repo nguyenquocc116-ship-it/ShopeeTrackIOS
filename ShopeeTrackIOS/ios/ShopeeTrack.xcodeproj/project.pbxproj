@@ -1,0 +1,323 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* ShopeeTrackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* ShopeeTrackApp.swift */; };
+		A10000000000000000000002 /* Carrier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* Carrier.swift */; };
+		A10000000000000000000003 /* TrackingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* TrackingModels.swift */; };
+		A10000000000000000000004 /* CryptoHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* CryptoHelper.swift */; };
+		A10000000000000000000005 /* TrackingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* TrackingEngine.swift */; };
+		A10000000000000000000006 /* OrderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* OrderStore.swift */; };
+		A10000000000000000000007 /* RootAdaptiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* RootAdaptiveView.swift */; };
+		A10000000000000000000008 /* OrderListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* OrderListView.swift */; };
+		A10000000000000000000009 /* OrderDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* OrderDetailView.swift */; };
+		A1000000000000000000000A /* AddOrderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* AddOrderSheet.swift */; };
+		A1000000000000000000000B /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* BarcodeScannerView.swift */; };
+		A1000000000000000000000C /* CarrierPortalSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* CarrierPortalSheet.swift */; };
+		A1000000000000000000000D /* SettingsAndStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* SettingsAndStatsView.swift */; };
+		A1000000000000000000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* Assets.xcassets */; };
+		A1000000000000000000000F /* AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* AppVersion.swift */; };
+		A10000000000000000000010 /* UpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* UpdateService.swift */; };
+		A10000000000000000000011 /* UpdateInstallerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* UpdateInstallerSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000000 /* ShopeeTrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShopeeTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000001 /* ShopeeTrackApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopeeTrackApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* Carrier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Carrier.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* TrackingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingModels.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* CryptoHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoHelper.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* TrackingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingEngine.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* OrderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000007 /* RootAdaptiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootAdaptiveView.swift; sourceTree = "<group>"; };
+		A20000000000000000000008 /* OrderListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderListView.swift; sourceTree = "<group>"; };
+		A20000000000000000000009 /* OrderDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderDetailView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000A /* AddOrderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOrderSheet.swift; sourceTree = "<group>"; };
+		A2000000000000000000000B /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000C /* CarrierPortalSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarrierPortalSheet.swift; sourceTree = "<group>"; };
+		A2000000000000000000000D /* SettingsAndStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAndStatsView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A2000000000000000000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000010 /* AppVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersion.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* UpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateService.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* UpdateInstallerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateInstallerSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000001 /* ShopeeTrack */,
+				A40000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000001 /* ShopeeTrack */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* ShopeeTrackApp.swift */,
+				A2000000000000000000000F /* Info.plist */,
+				A2000000000000000000000E /* Assets.xcassets */,
+				A40000000000000000000002 /* Models */,
+				A40000000000000000000003 /* Services */,
+				A40000000000000000000004 /* Views */,
+			);
+			path = ShopeeTrack;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000002 /* Carrier.swift */,
+				A20000000000000000000003 /* TrackingModels.swift */,
+				A20000000000000000000010 /* AppVersion.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000004 /* CryptoHelper.swift */,
+				A20000000000000000000005 /* TrackingEngine.swift */,
+				A20000000000000000000006 /* OrderStore.swift */,
+				A20000000000000000000011 /* UpdateService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000004 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000007 /* RootAdaptiveView.swift */,
+				A20000000000000000000008 /* OrderListView.swift */,
+				A20000000000000000000009 /* OrderDetailView.swift */,
+				A2000000000000000000000A /* AddOrderSheet.swift */,
+				A2000000000000000000000B /* BarcodeScannerView.swift */,
+				A2000000000000000000000C /* CarrierPortalSheet.swift */,
+				A2000000000000000000000D /* SettingsAndStatsView.swift */,
+				A20000000000000000000012 /* UpdateInstallerSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000000 /* ShopeeTrack.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* ShopeeTrack */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000000000000000000002 /* Build configuration list for PBXNativeTarget "ShopeeTrack" */;
+			buildPhases = (
+				A60000000000000000000001 /* Sources */,
+				A30000000000000000000001 /* Frameworks */,
+				A70000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShopeeTrack;
+			productName = ShopeeTrack;
+			productReference = A20000000000000000000000 /* ShopeeTrack.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = A80000000000000000000001 /* Build configuration list for PBXProject "ShopeeTrack" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = vi;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				vi,
+				Base,
+			);
+			mainGroup = A40000000000000000000000;
+			productRefGroup = A40000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* ShopeeTrack */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A70000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* ShopeeTrackApp.swift in Sources */,
+				A10000000000000000000002 /* Carrier.swift in Sources */,
+				A10000000000000000000003 /* TrackingModels.swift in Sources */,
+				A10000000000000000000004 /* CryptoHelper.swift in Sources */,
+				A10000000000000000000005 /* TrackingEngine.swift in Sources */,
+				A10000000000000000000006 /* OrderStore.swift in Sources */,
+				A10000000000000000000007 /* RootAdaptiveView.swift in Sources */,
+				A10000000000000000000008 /* OrderListView.swift in Sources */,
+				A10000000000000000000009 /* OrderDetailView.swift in Sources */,
+				A1000000000000000000000A /* AddOrderSheet.swift in Sources */,
+				A1000000000000000000000B /* BarcodeScannerView.swift in Sources */,
+				A1000000000000000000000C /* CarrierPortalSheet.swift in Sources */,
+				A1000000000000000000000D /* SettingsAndStatsView.swift in Sources */,
+				A1000000000000000000000F /* AppVersion.swift in Sources */,
+				A10000000000000000000010 /* UpdateService.swift in Sources */,
+				A10000000000000000000011 /* UpdateInstallerSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A90000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A90000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A90000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				INFOPLIST_FILE = ShopeeTrack/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.azmedia.shopeetrack;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A90000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				INFOPLIST_FILE = ShopeeTrack/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.azmedia.shopeetrack;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000000000000000000001 /* Build configuration list for PBXProject "ShopeeTrack" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000000000000000000001 /* Debug */,
+				A90000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000000000000000000002 /* Build configuration list for PBXNativeTarget "ShopeeTrack" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000000000000000000003 /* Debug */,
+				A90000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}
